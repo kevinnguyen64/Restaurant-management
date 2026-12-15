@@ -1,12 +1,12 @@
 # GitHub and Canvas submission steps
 
-Target repository: https://github.com/kevinnguyen64/Restaurant_management-
+Target repository: https://github.com/kevinnguyen64/Restaurant-management
 
-## Grant GitHub app access, if asking ChatGPT to publish
+## GitHub repository access (already granted)
 
 Open https://github.com/apps/chatgpt-codex-connector/installations/select_target
-Select the GitHub account `kevinnguyen64`, then authorize access to `Restaurant_management-` (or the intended final project repository).
-Once the GitHub app has repository access, the assistant can retry uploading the files through the connector. The repository has not yet been published from this package.
+Select the GitHub account `kevinnguyen64`, then authorize access to `Restaurant-management` (or the intended final project repository).
+Once the GitHub app has repository access, the assistant can retry uploading the files through the connector. The code and text documentation have been published. The PDF, PowerPoint, and MP4 are separate submission attachments.
 
 ## Upload from VS Code on Windows
 
@@ -16,13 +16,13 @@ Open this extracted folder in VS Code, then open Terminal. Run:
     git branch -M main
     git add .
     git commit -m "CS210 final restaurant management project"
-    git remote add origin https://github.com/kevinnguyen64/Restaurant_management-.git
+    git remote add origin https://github.com/kevinnguyen64/Restaurant-management.git
     git push -u origin main
     git rev-parse HEAD
 
 If `origin` already exists, replace `git remote add origin ...` with:
 
-    git remote set-url origin https://github.com/kevinnguyen64/Restaurant_management-.git
+    git remote set-url origin https://github.com/kevinnguyen64/Restaurant-management.git
 
 Do not use force-push. If the remote contains unrelated commits, use `git clone` and copy the files into the clone instead.
 If Git needs an author identity, set `git config --global user.name` and `git config --global user.email` using your real GitHub account details.
