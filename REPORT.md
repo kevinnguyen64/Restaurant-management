@@ -1,73 +1,64 @@
 # Restaurant Management System
 
 **CS 210 Final Project**  
-**Student: Truong Duy Nguyen**
+**Truong Duy Nguyen**
 
-## Introduction
+## 1. Introduction and problem
 
-My project is a restaurant management program written in C++. It helps front-of-house workers manage customers, tables, and food tickets without keeping everything on paper. The goal is to make the program simple enough for someone to use during a busy shift.
+My project is a C++ restaurant management program for front-of-house workers. Restaurants need to keep track of which customers are waiting, which tables are occupied, and which food orders still need to be paid. I designed the program around a normal restaurant workflow instead of many unrelated menu actions.
 
-The updated version asks for a customer's name and phone number, not a customer ID. It also shows which customer is next and automatically seats them at the first free table.
+The main workflow is: add a customer to the waitlist, assign that customer to a table, place food orders for the table, view the tickets, and pay/close the table when finished. When the bill is confirmed as paid, the table becomes available again.
 
-## Program structure
+## 2. Architecture and implementation
 
-The program runs in a terminal. The main menu connects the customer waiting list, the tables, and food tickets. It also includes features to search the menu, find customers, and find a route through the restaurant.
+The entire program is implemented in `main.cpp` and runs in a terminal. It asks for a customer's name and 10-digit phone number. The phone number is an internal lookup key, so staff never need a separate customer ID.
 
-The five main data structures are:
+Option 1 adds a person to the waiting list. Option 2 shows the waiting list and lets staff select a customer and an available table. Option 3 opens a table menu for ordering food, viewing its unpaid tickets, or completing payment. Option 4 lists tickets from all tables, including paid history. Option 5 displays the food menu. Option 6 contains the graph and sorting features required by the class.
 
-- **Linked list:** Stores food tickets and keeps track of pending, completed, or cancelled status.
-- **Queue:** Stores phone numbers in the order customers arrive, so the first customer is seated first.
-- **Hash table:** Stores customer information and uses a phone number to find them.
-- **Binary search tree:** Stores food items and displays the menu in order by food ID.
-- **Graph:** Uses connected restaurant areas and breadth-first search to find a short path.
+Food items have fixed example prices. The program adds the prices of the table's unpaid tickets to show the amount due. Selecting Pay and confirming the transaction marks every open ticket on that table paid, removes the customer from the active customer table, and frees the table for reuse. The program does not process real payments.
 
-Insertion sort is also used to rank tables by the number of pending orders.
+## 3. Data structures and algorithms
 
-## How the program works
+**Linked list:** Each food item creates a ticket node. Nodes store an order number, table number, customer name, food name, price, and paid status. Adding a ticket to the end takes constant time.
 
-First, an employee chooses option 1 and enters a name and phone number. The phone number can include common formatting characters such as dashes. The program checks that it has 10 digits and does not already belong to a waiting or seated customer.
+**Queue:** Customers are added in arrival order. The waiting list is printed in that order. Staff can choose a numbered customer from the list and assign them to a table; removing someone from a particular position takes linear time.
 
-Next, choosing option 2 seats the next person at the first available table automatically. The main menu always shows the next waiting customer and how many tables are free.
+**Hash table:** Active customer records are indexed by phone number. Separate chaining handles collisions and allows fast average lookup. After checkout the record is removed so the phone number can be reused on a later visit.
 
-Once a customer is seated, an employee can create a food ticket for that table. The program gives the ticket an automatic number, such as 1001, and stores it in a linked list. Workers can view tickets, mark them completed, or see the next pending kitchen ticket.
+**Binary search tree:** Menu items are stored by numeric food ID. In-order traversal displays Burger, Pizza, Salad, and Pasta in ID order. Search finds the selected item's name and price.
 
-Option 10 checks out a table and makes it available again. If that table still has unfinished food tickets, the program asks for confirmation before cancelling those tickets. Completed tickets stay in the history, and cancelled tickets do not appear as pending kitchen work. Customer information is removed at checkout so the same phone number can be used on a later visit.
+**Graph and BFS:** Six restaurant areas are connected by hallways. Breadth-first search finds a route using the fewest hallways.
 
-Employees can also search customers by phone, search menu items by food ID, see restaurant routes, and rank the busiest tables.
+**Insertion sort:** Tables can be ranked by the number of unpaid food tickets, placing the busiest tables first.
 
-## Time and space complexity
+## 4. Complexity
 
-Let C be the number of customers, T the number of tickets, M the number of menu items, V the number of areas, E the number of connections, and K the number of tables.
+Let C = active customers, T = tickets, M = menu items, V = restaurant areas, E = hallway connections, and K = tables (five total).
 
-- Enqueue or dequeue a waiting customer: **O(1)** time.
-- Find a customer by phone in the hash table: **O(1)** expected time, **O(C)** worst case because of collisions.
-- Append a ticket: **O(1)** time.
-- Find, complete, or cancel tickets: **O(T)** time.
-- Search the binary search tree: **O(log M)** for a balanced tree and **O(M)** in the worst case.
-- Breadth-first search: **O(V + E)** time and **O(V)** temporary space.
-- Table sorting with insertion sort: **O(T + K²)** time.
+| Operation | Time |
+| --- | --- |
+| Add customer to waiting queue | O(1) |
+| Select and remove waiting customer | O(C) |
+| Hash-table customer lookup | O(1) expected; O(C) worst |
+| Append ticket to linked list | O(1) |
+| View tickets, find table total, pay tickets | O(T) |
+| Search binary search tree | O(log M) balanced; O(M) worst |
+| Graph BFS | O(V + E) |
+| Sort table workload | O(T + K²) |
 
-Total stored information requires **O(C + T + M + V + E)** space.
+Total stored space is O(C + T + M + V + E). Queue nodes, hash nodes, ticket nodes, tree nodes, and graph edges all have their own memory.
 
-## Example and testing
+## 5. Results and conclusion
 
-A representative sequence is:
+The C++17 program compiles with `g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o restaurant`, without warnings. I exercised the complete customer flow locally, including two customers, assigning separate tables, creating Burger and Pizza orders, viewing the $26.00 total, confirming payment, seeing paid ticket history, and reusing the cleared table. I also checked cancelling a payment confirmation, graph routing, and the table-sorting menu.
+
+An example checkout message is:
 
 ```text
-Customer name: Alex
-Phone number (10 digits): 6195550101
-Alex added to the waiting list.
-NEXT CUSTOMER: Alex (619-555-0101)
-Seated Alex at table 1.
-Created ticket 1001 for table 1 (Burger).
-Ticket 1001 marked completed.
-Table 1 is now available.
+Payment recorded for Alex Smith: $26.00 (2 ticket(s)).
+Table 1 is now AVAILABLE.
 ```
 
-Additional important cases are entering an invalid phone number, trying to register a duplicate phone, seating someone when every table is occupied, attempting to order from an empty table, and checking out a table with a pending ticket.
+The main limitation is that all data disappears when the program closes. The menu and number of tables are fixed, and the payment step only records a simulated payment. A future version could store data in a file, handle more tables and menus, or use a graphical interface.
 
-## Limitations and conclusion
-
-The program does not save information when it closes. It includes five fixed tables, a small menu, and a simple restaurant map. It is a console application rather than a graphical point-of-sale system.
-
-This project helped me learn how C++ data structures can support everyday restaurant tasks. I also learned that making the menu easier to use is important, not just making the code work.
+This project helped me understand how linked lists, queues, hash tables, trees, graphs, and sorting algorithms fit together in a useful C++ program.
