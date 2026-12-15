@@ -20,7 +20,7 @@ This program helps front-of-house restaurant staff manage a waiting list, seat c
    - **3:** Complete/pay the bill. After confirming, the program marks all that table's tickets paid, checks out the customer, and makes the table available for the next customer.
 4. Choose **4** to view all tickets, including previously paid ones.
 5. Choose **5** to show the food menu.
-6. Choose **6** for the course's graph-route and insertion-sort features.
+6. Choose **6** to show the busiest tables, ranked by unpaid food tickets using insertion sort.
 7. Choose **0** to exit.
 
 **Important:** The payment option is a demonstration of checkout, not an actual credit card transaction.
@@ -63,15 +63,14 @@ The project uses only the C++ standard library and does not use `using namespace
 | Queue | Stores waiting customers in arrival order. Seating removes the selected customer from the queue. |
 | Hash table | Finds active customers by phone number, using separate chaining. |
 | Binary search tree | Stores the menu and displays food items in ID order. |
-| Graph | Stores six restaurant areas and uses BFS to find a short route between them. |
 | Insertion sort | Ranks tables by the number of unpaid food tickets. |
 
-Let C be active customers, T be tickets, M be menu items, V be restaurant areas, E be connections, and K be tables (K = 5). Hash lookup is O(1) expected, O(C) worst. Queue append is O(1), while selecting/removing a particular waiting customer is O(C). Adding a ticket is O(1). Finding or paying tickets is O(T). Tree search is O(log M) when balanced and O(M) worst. BFS is O(V + E), and table ranking is O(T + K²).
+Let C be active customers, T be tickets, M be menu items, and K be tables (K = 5). Hash lookup is O(1) expected, O(C) worst. Queue append is O(1), while selecting/removing a particular waiting customer is O(C). Adding a ticket is O(1). Finding or paying tickets is O(T). Tree search is O(log M) when balanced and O(M) worst. Table ranking is O(T + K²).
 
 ## Limitations
 
 - Information is only stored in memory while the program is running.
-- There are five fixed tables, four food items with example prices, and six restaurant areas.
+- There are five fixed tables and four food items with example prices.
 - Customers provide a name and a 10-digit phone number; no party size is collected in this version.
 - Selecting **Pay** marks tickets as paid and clears the table, but does not process a real payment.
 - One food item creates one ticket. Paid tickets remain visible as history, even after the table is reused.
