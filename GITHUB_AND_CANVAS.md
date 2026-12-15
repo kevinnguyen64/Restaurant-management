@@ -31,9 +31,9 @@ If Git needs an author identity, set `git config --global user.name` and `git co
 
 - Attach exactly one five-page final report: Nguyen_TruongDuy_FinalReport.pdf
 - Attach five-slide presentation: Restaurant_Management_Presentation.pdf or .pptx
-- Record and attach an <=5-minute video showing actual compilation and execution. The included MP4 is a narrated example with captured output, not a personal live screen recording. Use VIDEO_SCRIPT.md to record a compliant personal video.
+- Record and attach an <=5-minute video showing actual compilation and execution. Record your own live demo showing the application compiling and running.
 - Link the GitHub repository and paste its real full commit SHA.
-- Paste the complete `main.cpp` code into the initial Canvas post in formatted code blocks. CANVAS_DISCUSSION_POST.md includes a draft with the code.
-- Reply substantively to two classmates based on their actual work. See PEER_REPLY_GUIDE.md for guidance.
+- Paste the complete `main.cpp` code into the initial Canvas post in formatted code blocks. Copy the complete code from `main.cpp` into formatted code blocks.
+- Reply substantively to two classmates based on their actual work. 
 
 GitHub upload does not submit the Canvas discussion for you.
