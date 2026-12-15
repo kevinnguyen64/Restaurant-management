@@ -1,0 +1,27 @@
+CS210 Restaurant Management System: Test Results
+======================================================
+PASS  C++17 compilation with -Wall -Wextra -Wpedantic
+PASS  No compiler warnings
+PASS  Queue adds two customers
+PASS  Queue seats customers FIFO
+PASS  Linked list creates three tickets
+PASS  Next kitchen ticket finds earliest pending
+PASS  Ticket completion updates status
+PASS  Table clears after tickets complete
+PASS  Hash table searches by customer ID
+PASS  BST finds menu food
+PASS  BST in-order traversal sorts menu IDs
+PASS  Graph BFS finds a three-hallway route
+PASS  Insertion sort ranks tables by pending tickets
+PASS  Empty queue handled
+PASS  Orders on empty tables rejected
+PASS  Party size zero rejected
+PASS  Duplicate customer ID rejected
+PASS  Unavailable table rejected
+PASS  Menu ID not found handled
+PASS  Invalid area number handled
+PASS  Unknown ticket handled
+PASS  Invalid menu choice handled
+PASS  Both sample runs exit normally
+
+23/23 checks passed
