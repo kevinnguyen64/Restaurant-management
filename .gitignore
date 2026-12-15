@@ -1,0 +1,6 @@
+restaurant
+restaurant.exe
+*.o
+*.obj
+.DS_Store
+__pycache__/
