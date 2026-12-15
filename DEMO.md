@@ -27,7 +27,7 @@ The numbers refer to the on-screen menus.
 9. **See the payment history:** Main option `4`, show all tickets labeled PAID.
 10. **Review available tables:** Main option `3`. Table 1 is available, and table 2 still has Taylor seated. Enter `0` to go back.
 11. **Show food menu:** Main option `5`.
-12. **Optional coursework algorithms:** Main option `6` to demonstrate a restaurant route using BFS or tables sorted by insertion sort.
+12. **Table workload ranking:** Main option `6` displays tables sorted by unpaid ticket count using insertion sort.
 13. **Exit:** Main option `0`.
 
 This is an in-memory example. No real payment is charged.
