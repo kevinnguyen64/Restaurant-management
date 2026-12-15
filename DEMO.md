@@ -1,34 +1,33 @@
-# Restaurant Management System: Updated Demo
+# Restaurant Management System: Video Demo
 
-The program now uses customer names and phone numbers instead of customer IDs.
+**Student:** Truong Duy Nguyen  
+**Goal:** Demonstrate waitlist → table → food → tickets → payment → table available.
 
-## Build and run
+## Build
 
-On Windows in VS Code:
+Open VS Code in the repository folder, then run:
+
 ```powershell
 g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o restaurant.exe
 .\restaurant.exe
 ```
 
-## Demo steps and what to type
+## What to type in the running program
 
-1. Choose **1**, enter name **Alex**, phone **6195550101**.
-2. Choose **1** again, enter **Taylor**, phone **6195550112**.
-3. Choose **8** to show the waiting list, with Alex first and Taylor second.
-4. Choose **2** to seat Alex automatically at table 1. No table number is needed.
-5. Choose **2** again to seat Taylor automatically at table 2.
-6. Choose **7** to show which tables are occupied or available.
-7. Choose **3**, enter table **1**, then food **1** (Burger). Ticket **1001** is created.
-8. Choose **4** to see the pending food ticket, then **9** for the next kitchen ticket.
-9. Choose **6**, enter **6195550112** to find Taylor by phone.
-10. Choose **5**, enter **1001** to complete Alex's ticket.
-11. Choose **10**, enter table **1** to check out Alex. The table becomes available.
-12. Choose **3**, enter table **2**, then food **2** (Pizza). Ticket **1002** is created.
-13. Choose **10**, enter table **2**, and type **y** to cancel its pending ticket and clear the table.
-14. Choose **4** and **7** to see the cancelled Pizza ticket and both tables available.
-15. Choose **11** to see the menu sorted by its binary search tree, then **12**, food ID **2**, to find Pizza.
-16. Choose **13**, area **1** (Entrance) and area **4** (Kitchen) to show BFS graph search.
-17. Choose **14** to show tables ranked by unfinished tickets using insertion sort.
-18. Choose **0** to exit.
+The numbers refer to the on-screen menus.
 
-The hash table searches customers by phone number, the queue handles waiting customers, the linked list handles tickets, the BST handles menu items, and the graph handles routes.
+1. **Add a customer:** Main option `1`. Name `Alex Smith`, phone `6195550101`.
+2. **Add another:** Main option `1`. Name `Taylor`, phone `6195550112`.
+3. **Show waitlist and seat Alex:** Main option `2`, select customer `1`, select available table `1`.
+4. **Show waitlist and seat Taylor:** Main option `2`, select customer `1` (Taylor is now first), select table `2`.
+5. **Manage Alex's table:** Main option `3`, table `1`.
+6. **Add food:** Table option `1`. Choose food `1` (Burger), then `2` (Pizza), then `0` to finish ordering.
+7. **View Alex's tickets:** Table option `2`. The total due is `$26.00`.
+8. **Pay and clear:** Table option `3`, enter `y`. The program marks the tickets paid and frees table 1.
+9. **See the payment history:** Main option `4`, show all tickets labeled PAID.
+10. **Review available tables:** Main option `3`. Table 1 is available, and table 2 still has Taylor seated. Enter `0` to go back.
+11. **Show food menu:** Main option `5`.
+12. **Optional coursework algorithms:** Main option `6` to demonstrate a restaurant route using BFS or tables sorted by insertion sort.
+13. **Exit:** Main option `0`.
+
+This is an in-memory example. No real payment is charged.
