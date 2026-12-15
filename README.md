@@ -29,7 +29,6 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o restaurant
 ./restaurant
 ```
 
-You can also use `run.bat` (Windows) or `sh run.sh` (macOS/Linux).
 There are no external dependencies. No `using namespace std;` is used.
 
 ## How to use it
@@ -65,25 +64,9 @@ Enter the number of an action in the program menu:
 - **Searching:** hash lookup for customers, BST search for menu items, and BFS for restaurant paths.
 - **Sorting:** in-order traversal lists menu items by ID; insertion sort ranks tables by how many food tickets are still pending. More pending orders means higher priority for the kitchen.
 
-## Testing
+## Checking the program
 
-The project is compiled using `-Wall -Wextra -Wpedantic` and tested using actual program input/output. Run the automated test script:
-
-```bash
-python3 tests/run_tests.py
-```
-
-The script rebuilds the program, replays two inputs, writes the actual outputs, and checks 23 behaviors. **All 23 checks passed** in the prepared version.
-
-Or manually replay the example from a terminal:
-
-```bash
-./restaurant < tests/sample_input.txt
-```
-
-Windows Command Prompt: `restaurant.exe < tests\sample_input.txt`.
-
-See `tests/test_results.txt` for exact check names and results, and `tests/sample_output.txt` and `tests/edge_cases_output.txt` for complete captured runs.
+Compile with the C++17 command above, run the program, and try adding a customer, seating them, creating a ticket, and marking it completed. You can also use the menu to search for customers and food items or find a route between areas.
 
 ## Time and space complexity
 
@@ -108,18 +91,11 @@ Let **C** = customers, **T** = tickets, **M** = menu items, **V** = areas, **E**
 
 ## Repository files
 
-- `main.cpp`: all source code, including the five custom data structures, BFS, and insertion sort.
-- `README.md`: project instructions and explanation.
-- `tests/run_tests.py`: test runner.
-- `tests/sample_input.txt`, `tests/sample_output.txt`: normal workflow.
-- `tests/edge_cases_input.txt`, `tests/edge_cases_output.txt`: invalid inputs and edge cases.
-- `tests/test_results.txt`: 23 individual test checks.
-- `run.bat`, `run.sh`: build-and-run helpers.
-- `REPORT.md`: readable version of the five-page technical report. The formatted PDF is provided separately for Canvas.
-- `PRESENTATION.md`: readable five-slide presentation content. The formatted PowerPoint/PDF files are provided separately for Canvas.
-- `VIDEO_SCRIPT.md`: script for a personal live demo video. The narrated example MP4 is provided separately in the downloadable package.
-- `VIDEO_SCRIPT.md`: spoken script to use if recording a personal presentation.
-- `CANVAS_DISCUSSION_POST.md`: post draft and source code for the Canvas discussion.
+- `main.cpp`: source code, including the five custom data structures, BFS, and insertion sort.
+- `README.md`: build instructions and explanation.
+- `REPORT.md`: technical report text.
+- `DEMO.md`: short walkthrough of the program.
+- `GITHUB_AND_CANVAS.md`: submission instructions.
 
 ## GitHub version
 
