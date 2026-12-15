@@ -115,9 +115,9 @@ Let **C** = customers, **T** = tickets, **M** = menu items, **V** = areas, **E**
 - `tests/edge_cases_input.txt`, `tests/edge_cases_output.txt`: invalid inputs and edge cases.
 - `tests/test_results.txt`: 23 individual test checks.
 - `run.bat`, `run.sh`: build-and-run helpers.
-- `Nguyen_TruongDuy_FinalReport.pdf`: five-page technical report.
-- `Restaurant_Management_Presentation.pptx` and `.pdf`: five-slide deck.
-- `Restaurant_Management_Demo.mp4`: computer-narrated example containing recorded test output. The class assignment asks for a live demo, so record your own demonstration of compiling and running the application before submitting the video.
+- `REPORT.md`: readable version of the five-page technical report. The formatted PDF is provided separately for Canvas.
+- `PRESENTATION.md`: readable five-slide presentation content. The formatted PowerPoint/PDF files are provided separately for Canvas.
+- `VIDEO_SCRIPT.md`: script for a personal live demo video. The narrated example MP4 is provided separately in the downloadable package.
 - `VIDEO_SCRIPT.md`: spoken script to use if recording a personal presentation.
 - `CANVAS_DISCUSSION_POST.md`: post draft and source code for the Canvas discussion.
 
@@ -127,6 +127,6 @@ Use the link to the repository containing your submitted code and the full commi
 
 ## GitHub repository
 
-Target repository: https://github.com/kevinnguyen64/Restaurant_management-
+Target repository: https://github.com/kevinnguyen64/Restaurant-management
 
-GitHub publishing has not yet been confirmed. After uploading, copy the full commit SHA shown by `git rev-parse HEAD` into your Canvas post. See `GITHUB_AND_CANVAS.md`.
+The C++ code and text documentation are published here. The formatted PDF report, PowerPoint and recorded example video are provided separately in the class submission package. Obtain the exact final commit SHA from the repository for the Canvas post.
