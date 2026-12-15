@@ -10,8 +10,8 @@ My project is a restaurant management program for front-of-house workers. It hel
 
 ## GitHub repository and submitted version
 
-Repository: https://github.com/kevinnguyen64/Restaurant_management-  
-**Submitted commit SHA:** [ADD THE REAL SHA AFTER PUSHING THE FINAL FILES]
+Repository: https://github.com/kevinnguyen64/Restaurant-management  
+**Submitted commit SHA:** [PASTE THE FINAL COMMIT SHA FROM THE REPOSITORY]
 
 ## Attachments
 
