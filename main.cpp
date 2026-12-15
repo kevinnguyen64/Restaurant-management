@@ -326,87 +326,6 @@ public:
     }
 };
 
-// Graph of restaurant areas. BFS finds a route with fewest hallways.
-class RestaurantGraph {
-private:
-    static const int SIZE = 6;
-    struct Edge { int to; Edge* next; };
-    Edge* neighbors[SIZE];
-    const std::string names[SIZE] = {
-        "Entrance", "Waiting Area", "Dining Area", "Kitchen", "Storage", "Register"
-    };
-    void connectOneWay(int a, int b) {
-        neighbors[a] = new Edge{b, neighbors[a]};
-    }
-    void connect(int a, int b) {
-        connectOneWay(a, b);
-        connectOneWay(b, a);
-    }
-public:
-    RestaurantGraph() {
-        for (int i = 0; i < SIZE; ++i) neighbors[i] = nullptr;
-        connect(0, 1);
-        connect(1, 2);
-        connect(2, 3);
-        connect(3, 4);
-        connect(2, 5);
-        connect(5, 0);
-    }
-    ~RestaurantGraph() {
-        for (int i = 0; i < SIZE; ++i) {
-            while (neighbors[i] != nullptr) {
-                Edge* old = neighbors[i];
-                neighbors[i] = neighbors[i]->next;
-                delete old;
-            }
-        }
-    }
-    void route() const {
-        std::cout << "\nRESTAURANT AREAS\n";
-        for (int i = 0; i < SIZE; ++i) std::cout << i + 1 << ". " << names[i] << "\n";
-        int start = readNumber("Start area: ");
-        int finish = readNumber("Destination area: ");
-        if (start < 1 || start > SIZE || finish < 1 || finish > SIZE) {
-            std::cout << "Invalid area.\n";
-            return;
-        }
-        --start;
-        --finish;
-        int previous[SIZE];
-        bool visited[SIZE] = {false};
-        int queue[SIZE];
-        int front = 0, back = 0;
-        for (int i = 0; i < SIZE; ++i) previous[i] = -1;
-        queue[back++] = start;
-        visited[start] = true;
-        while (front < back) {
-            int current = queue[front++];
-            for (Edge* edge = neighbors[current]; edge != nullptr; edge = edge->next) {
-                if (!visited[edge->to]) {
-                    visited[edge->to] = true;
-                    previous[edge->to] = current;
-                    queue[back++] = edge->to;
-                }
-            }
-        }
-        if (!visited[finish]) {
-            std::cout << "No route found.\n";
-            return;
-        }
-        int path[SIZE];
-        int length = 0;
-        for (int current = finish; current != -1; current = previous[current]) {
-            path[length++] = current;
-        }
-        std::cout << "Shortest route: ";
-        for (int i = length - 1; i >= 0; --i) {
-            std::cout << names[path[i]];
-            if (i > 0) std::cout << " -> ";
-        }
-        std::cout << "\nHallways used: " << length - 1 << "\n";
-    }
-};
-
 void showTables(const std::string tables[], CustomerHashTable& customers) {
     std::cout << "\nTABLES\n";
     for (int i = 0; i < TABLE_COUNT; ++i) {
@@ -518,7 +437,6 @@ int main() {
     WaitingQueue waiting;
     TicketList tickets;
     MenuTree menu;
-    RestaurantGraph graph;
     std::string tables[TABLE_COUNT];
 
     while (true) {
@@ -528,7 +446,7 @@ int main() {
         std::cout << "3. View tables / Order / Pay\n";
         std::cout << "4. View all food tickets\n";
         std::cout << "5. Show food menu\n";
-        std::cout << "6. Other tools (graph and sorting)\n";
+        std::cout << "6. Show busiest tables (insertion sort)\n";
         std::cout << "0. Exit\n";
         int choice = readNumber("Choose an option: ");
         if (choice == 0) {
@@ -564,12 +482,7 @@ int main() {
         } else if (choice == 5) {
             menu.print();
         } else if (choice == 6) {
-            std::cout << "1. Find restaurant route (graph)\n";
-            std::cout << "2. Show busiest tables (insertion sort)\n";
-            int tool = readNumber("Choose an option (0 = back): ");
-            if (tool == 1) graph.route();
-            else if (tool == 2) showBusiestTables(tickets);
-            else if (tool != 0) std::cout << "Invalid option.\n";
+            showBusiestTables(tickets);
         } else {
             std::cout << "Invalid option.\n";
         }
